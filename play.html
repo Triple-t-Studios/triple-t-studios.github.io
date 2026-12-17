@@ -80,13 +80,13 @@ const externalGames={
 "paperclips":["Universal Paperclips","https://www.decisionproblem.com/paperclips/","A strategy and incremental game."],
 "polytrack":["PolyTrack","https://polytrack.kodub.com/","Low-poly time-trial racing."],
 "turbotour":["Turbo Tour","https://sahilkoditkar.github.io/game-turbo-tour/","An open-world driving and racing game."],
-"drivemad":["Drive Mad","https://poki.com/en/g/drive-mad","Balance your car across tricky tracks, jumps, and unusual obstacles."],
-"monkeymart":["Monkey Mart","https://poki.com/en/g/monkey-mart","Run a supermarket, stock shelves, and grow your store."],
-"subwaysurfers":["Subway Surfers","https://poki.com/en/g/subway-surfers","Dodge obstacles, collect coins, and see how far you can run."],
-"stickmanhook":["Stickman Hook","https://poki.com/en/g/stickman-hook","Swing between anchor points and time your releases to reach the finish."],
-"redball4":["Red Ball 4","https://poki.com/en/g/red-ball-4","Roll, jump, and solve platform challenges through colorful levels."],
-"blockyblast":["Blocky Blast Puzzle","https://poki.com/en/g/blocky-blast-puzzle","Fit colorful blocks together and clear space on the board."],
-"driftboss":["Drift Boss","https://www.play-games.com/iframe/29920.html","Steer around tight corners and stay on the floating track."]
+"drivemad":["Hill Climb Challenge","games/local-arcade.html?mode=drivemad","Balance your little car over rolling hills and keep moving."],
+"monkeymart":["Market Manager","games/local-arcade.html?mode=monkeymart","Collect produce and deliver it to the matching shelf."],
+"subwaysurfers":["Metro Dash","games/local-arcade.html?mode=subwaysurfers","Switch lanes, dodge barriers, and collect stars."],
+"stickmanhook":["Swing Challenge","games/local-arcade.html?mode=stickmanhook","Time your swings and keep your character moving."],
+"redball4":["Rolling Quest","games/local-arcade.html?mode=redball4","Roll and jump across a colorful platform course."],
+"blockyblast":["Block Garden","games/local-arcade.html?mode=blockyblast","Place tiles, fill lines, and clear the board."],
+"driftboss":["Neon Drift Track","games/local-arcade.html?mode=driftboss","Switch direction at each bend and stay on the road."]
 };
 const params=new URLSearchParams(location.search),id=params.get("game"),externalId=params.get("external");
 const entry=localGames[id],external=externalGames[externalId],frame=document.getElementById("game"),missing=document.getElementById("missing");
@@ -96,10 +96,10 @@ document.getElementById("gameTitle").textContent=title;
 document.getElementById("playerName").textContent=title.toUpperCase();
 document.getElementById("crumbTitle").textContent=title.toUpperCase();
 if(entry){frame.src=entry[1];document.getElementById("description").textContent=entry[2];document.getElementById("embedNote").style.display="none"}
-else if(external){frame.src=external[1];document.getElementById("description").textContent=external[2];const a=document.getElementById("original");a.href=external[1];a.style.display="inline"}
+else if(external){frame.src=external[1];document.getElementById("description").textContent=external[2];if(external[1].startsWith("games/")){document.getElementById("embedNote").style.display="none";document.getElementById("original").style.display="none";document.getElementById("launchExternal").style.display="none"}else{const a=document.getElementById("original");a.href=external[1];a.style.display="inline"}}
 else{frame.remove();missing.style.display="grid";document.getElementById("gameTitle").textContent="GAME NOT FOUND";document.getElementById("playerName").textContent="ERROR"}
 document.getElementById("home").addEventListener("click",()=>location.href="./");
-document.getElementById("launchExternal").addEventListener("click",()=>{if(external)window.open(external[1],"_blank","noopener");else if(entry)window.open(entry[1],"_blank","noopener")});
+document.getElementById("launchExternal").addEventListener("click",()=>{if(external&&!external[1].startsWith("games/"))window.open(external[1],"_blank","noopener");else if(entry)window.open(entry[1],"_blank","noopener")});
 document.getElementById("full").addEventListener("click",()=>{if(frame&&frame.requestFullscreen)frame.requestFullscreen().catch(()=>{});});
 document.getElementById("restart").addEventListener("click",()=>{if(entry){frame.src="about:blank";requestAnimationFrame(()=>frame.src=entry[1])}else if(external){frame.src="about:blank";requestAnimationFrame(()=>frame.src=external[1])}});
 </script></body></html>
