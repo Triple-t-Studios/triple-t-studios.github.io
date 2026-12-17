@@ -1,27 +1,94 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717"><title>Playing — WASH ARCADE</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717"><title>WASH ARCADE — Game Player</title>
 <style>
-*{box-sizing:border-box}:root{--paper:#f3f1e9;--ink:#171717;--purple:#a985ff;--yellow:#ffe14a}
+*{box-sizing:border-box}:root{--paper:#f2f0e8;--ink:#171717;--purple:#a98aff;--yellow:#ffe14a}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:Arial,sans-serif;background-color:var(--paper);background-image:linear-gradient(#1717170b 1px,transparent 1px),linear-gradient(90deg,#1717170b 1px,transparent 1px);background-size:22px 22px}
-.bar{height:58px;background:#111;color:#fff;border-bottom:4px solid var(--purple);display:flex;align-items:center;padding:0 22px;gap:18px}
-.brand{font-weight:900;letter-spacing:-.5px}.brand span{background:var(--purple);color:#171717;padding:7px 10px;margin-right:9px}
-.actions{display:flex;gap:5px}.actions a,.actions button{border:0;border-bottom:4px solid var(--purple);background:#292631;color:#fff;padding:12px 14px;text-decoration:none;font:900 10px monospace;cursor:pointer}.actions a:hover,.actions button:hover{background:var(--yellow);color:#171717}
-.stage{max-width:1440px;margin:auto;padding:16px 22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
-#gamePanel,#details{background:#fff;border:3px solid #171717;box-shadow:5px 5px 0 var(--purple);min-width:0}
-#gamePanel:before{content:'● PLAYING';display:block;background:var(--purple);border-bottom:2px solid #171717;padding:8px 10px;font:900 10px monospace}
-#game{display:block;width:100%;height:calc(100vh - 160px);min-height:340px;border:0;background:#111}
-#details:before{content:'▣ PC GAME · WASH ARCADE';display:block;background:var(--purple);border-bottom:2px solid #171717;padding:8px 10px;font:900 10px monospace}
-#details h1{margin:0;padding:14px 12px;border-bottom:3px solid #171717;font-size:28px;line-height:1;text-transform:uppercase}
-.detail{padding:12px;border-bottom:2px solid #171717;font-size:12px;line-height:1.5}.detail b{display:block;margin-bottom:5px;font:900 10px monospace}
-.detail a{display:block;color:#171717;text-decoration:none;padding:8px 0;border-top:1px dotted #aaa;font-weight:800}.detail a:first-of-type{border:0}
-#missing{margin:auto;text-align:center;color:#171717}#missing a{color:#6746c8}
-@media(max-width:850px){.stage{grid-template-columns:1fr;padding:12px}.actions{margin-left:auto}#game{height:62vh}#details{display:grid;grid-template-columns:1fr 1fr}#details:before,#details h1{grid-column:1/-1}}
-@media(max-width:560px){.bar{padding:0 9px;height:54px}.actions a,.actions button{padding:9px;font-size:9px}.stage{padding:8px}.actions{gap:3px}#game{height:55vh;min-height:280px}#details{display:block}}
-</style></head>
-<body><header class="bar"><div class="brand"><span>W</span><b id="title">WASH ARCADE</b></div><div class="actions"><a href="./">← ARCADE</a><button id="full">FULLSCREEN ⛶</button></div></header><main class="stage" id="stage"><section id="gamePanel"><iframe id="game" title="Game" allow="fullscreen; gamepad" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals"></iframe><div id="missing" hidden><h2>GAME NOT FOUND</h2><p><a href="./">Return to the arcade</a></p></div></section><aside id="details"><h1 id="gameTitle">BROWSER GAME</h1><div class="detail"><b>CONTROLS</b>Use the controls shown inside the game. Keyboard, mouse, or touch controls vary by game.</div><div class="detail"><b>MORE PC GAMES</b><a href="play.html?game=chess">♟ &nbsp; Chess</a><a href="play.html?game=tetris">▦ &nbsp; Tetris</a><a href="play.html?game=2048">▣ &nbsp; 2048</a></div></aside></main>
+.top{height:44px;background:#111;color:#fff;border-bottom:3px solid var(--purple);display:flex;align-items:center;padding:0 16px;gap:18px}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:900;font-size:15px;line-height:.8}.brandmark{width:28px;height:28px;display:grid;place-items:center;background:var(--purple);color:#171717;font-size:19px}.brand small{display:block;color:var(--yellow);font:700 7px monospace;margin-top:3px}
+.nav{height:100%;display:flex;gap:4px}.nav a{height:100%;display:flex;align-items:center;padding:0 12px;background:#292631;color:#fff;text-decoration:none;border-bottom:4px solid var(--purple);font:900 9px monospace}.nav a:nth-child(2){border-color:#f36d62}.nav a:nth-child(3){border-color:#70c9e7}
+.page{max-width:1440px;margin:auto;padding:12px 22px 32px}.crumb{font:700 11px monospace;margin:2px 0 12px;color:#4d4943}.crumb a{color:inherit}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.player-card,.info-card{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--purple);min-width:0}
+.player-label{height:29px;background:var(--purple);border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font:900 10px monospace;letter-spacing:.5px}
+.stage{height:min(68vh,690px);min-height:340px;background:#111;position:relative}.stage iframe{width:100%;height:100%;border:0;background:#111;display:block}
+.player-controls{display:flex;align-items:center;gap:9px;padding:9px;background:#171717;border-top:2px solid #171717}.meter{height:12px;flex:1;background:repeating-linear-gradient(90deg,#777 0 2px,transparent 2px 5px);opacity:.7}
+.control-btn{background:#fff;color:#171717;border:2px solid #fff;padding:9px 12px;font:900 10px monospace;cursor:pointer}.control-btn.yellow{background:var(--yellow);border-color:var(--yellow)}.control-btn.red{background:#e75c58;border-color:#e75c58;color:#fff}
+.info-card{box-shadow:5px 5px 0 var(--purple)}.info-top{background:var(--purple);border-bottom:2px solid var(--ink);padding:8px 10px;display:flex;justify-content:space-between;font:900 10px monospace}
+.info-title{padding:14px 12px 16px;border-bottom:3px solid var(--ink);font-size:27px;line-height:.98;font-weight:1000;text-transform:uppercase;overflow-wrap:anywhere}
+.info-section{padding:12px;border-bottom:2px solid var(--ink)}.info-section h2{font:900 10px monospace;letter-spacing:1px;margin:0 0 12px}.info-section p{font-size:12px;line-height:1.5;margin:0;color:#34312d}.info-section strong{display:block;font-size:12px;margin-bottom:4px}
+.more-link{display:flex;align-items:center;gap:10px;padding:7px 0;color:#171717;text-decoration:none;border-top:1px dotted #aaa;font-size:12px;font-weight:800}.more-link:first-of-type{border-top:0}.mini-cover{width:36px;height:42px;display:grid;place-items:center;background:linear-gradient(135deg,#a98aff,#ffe14a);border:1px solid #171717;font:900 12px monospace;flex:none}.more-link small{display:block;font:10px monospace;color:#666;margin-top:3px}
+#missing{display:none;min-height:340px;place-items:center;text-align:center;color:#fff;font-weight:bold;padding:25px}#missing a{color:var(--yellow)}
+.note{color:#555;font-size:10px;line-height:1.4;margin-top:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.info-card{display:grid;grid-template-columns:1fr 1fr}.info-top,.info-title{grid-column:1/-1}.stage{height:62vh}.info-section:last-child{grid-column:1/-1}}
+@media(max-width:560px){.top{height:auto;min-height:44px;padding:7px 9px;flex-wrap:wrap}.nav{order:2;flex-basis:100%;height:29px;overflow:auto}.nav a{padding:0 10px;font-size:8px}.page{padding:9px}.layout{gap:12px}.stage{height:55vh;min-height:280px}.player-controls{flex-wrap:wrap}.meter{min-width:100%;order:2}.control-btn{flex:1;padding:9px 6px;font-size:9px}.info-title{font-size:23px}.info-card{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><a class="brand" href="./"><span class="brandmark">✦</span><span>WASH<small>ARCADE</small></span></a><nav class="nav"><a href="./">▣ PC</a><a href="./#games">♟ PUZZLE</a><a href="./#games">▦ ARCADE</a></nav></header>
+<main class="page"><div class="crumb"><a href="./">Home</a> / PC GAMES / <span id="crumbTitle">NOW PLAYING</span></div>
+<div class="layout"><section class="player-card"><div class="player-label"><span id="playerName">WASH ARCADE</span><span>● PLAYING</span></div>
+<div class="stage"><iframe id="game" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe><div id="missing"><div><h2>GAME NOT FOUND</h2><p><a href="./">Return to WASH ARCADE</a></p></div></div></div>
+<div class="player-controls"><div class="meter"></div><button class="control-btn" id="home">▣ ARCADE</button><button class="control-btn yellow" id="full">⛶ FULLSCREEN</button><button class="control-btn red" id="restart">↻ RESTART</button></div></section>
+<aside class="info-card"><div class="info-top"><span>▣ PC GAME · WASH ARCADE</span><span>TRIPLE T</span></div><div class="info-title" id="gameTitle">BROWSER GAME</div>
+<section class="info-section"><h2>CONTROLS</h2><strong>Movement & Gameplay</strong><p id="controls">Use the controls shown inside the game. Keyboard, mouse, or touch controls vary by game.</p></section>
+<section class="info-section"><h2>ABOUT THIS GAME</h2><p id="description">A browser game from the WASH ARCADE collection.</p><p class="note" id="embedNote">Some external game websites block embedding. If that happens, the game may need to be opened on its original site.</p><p><a id="original" href="#" target="_blank" rel="noopener" style="display:none;font-weight:900;color:#6746c8;font-size:11px">OPEN ORIGINAL SITE ↗</a></p></section>
+<section class="info-section"><h2>MORE PC GAMES</h2><a class="more-link" href="play.html?game=chess"><span class="mini-cover">♟</span><span>Chess<small>Strategy game</small></span></a><a class="more-link" href="play.html?game=tetris"><span class="mini-cover">T</span><span>Tetris<small>Arcade classic</small></span></a><a class="more-link" href="play.html?game=2048"><span class="mini-cover">2048</span><span>2048<small>Puzzle game</small></span></a></section>
+</aside></div></main>
 <script>
-const games={ "2048":["2048","games/2048/index.html"],"chess":["Chess","games/chess/index.html"],"checkers":["Checkers","games/checkers/index.html"],"connect4":["Connect Four","games/connect4/index.html"],"breakout":["Breakout","games/breakout/index.html"],"pacman":["Pac-Man","games/pacman/index.html"],"tetris":["Falling Blocks","games/tetris/index.html"],"snake":["Snake","games/snake/index.html"],"memory":["Memory Match","games/memory/index.html"],"minesweeper":["Minesweeper","games/minesweeper/index.html"],"midnight-grid":["Midnight Grid","games/midnight-grid/index.html"],"cookieclicker":["Cookie Clicker","games/cookieclicker/index.html"],"crossyroad":["Crossy Road","games/crossyroad/index.html"],"doodlejump":["Doodle Jump","games/doodlejump/index.html"],"flappy":["Flappy Bird","games/flappy/index.html"],"geometrydash":["Geometry Dash","games/geometrydash/index.html"],"helix":["Helix Jump","games/helix/index.html"],"pong":["Pong","games/pong/index.html"],"reaction":["Reaction Time","games/reaction/index.html"],"run3":["Run 3","games/run3/index.html"],"simon":["Simon","games/simon/index.html"],"sliding-puzzle":["15 Puzzle","games/sliding-puzzle/index.html"],"stack":["Stack","games/stack/index.html"],"sudoku":["Sudoku","games/sudoku/index.html"],"tictactoe":["Tic-Tac-Toe","games/tictactoe/index.html"],"whackamole":["Whack-a-Mole","games/whackamole/index.html"],"wordle":["Wordle","games/wordle/index.html"]};
-const id=new URLSearchParams(location.search).get('game'),entry=games[id],frame=document.getElementById('game');
-if(entry){document.title='Playing '+entry[0]+' — WASH ARCADE';document.getElementById('title').textContent=entry[0];document.getElementById('gameTitle').textContent=entry[0];frame.src=entry[1]}else{frame.remove();document.getElementById('missing').hidden=false;document.getElementById('title').textContent='GAME NOT FOUND';document.getElementById('gameTitle').textContent='GAME NOT FOUND'}
-document.getElementById('full').addEventListener('click',()=>{if(frame.requestFullscreen)frame.requestFullscreen().catch(()=>{});});
+const localGames={
+"2048":["2048","games/2048/index.html","Slide and merge matching tiles to reach 2048 and beyond."],
+"chess":["Chess","games/chess/index.html","Play the computer or take turns locally."],
+"checkers":["Checkers","games/checkers/index.html","Jump opponents, chain captures, and crown kings."],
+"connect4":["Connect Four","games/connect4/index.html","Drop discs and connect four before your opponent."],
+"breakout":["Breakout","games/breakout/index.html","Control the paddle and clear every brick."],
+"pacman":["Pac-Man","games/pacman/index.html","Clear the maze and collect dots."],
+"tetris":["Tetris","games/tetris/index.html","A classic falling-block puzzle."],
+"snake":["Snake","games/snake/index.html","Collect food, grow longer, and avoid running into yourself."],
+"memory":["Memory Match","games/memory/index.html","Flip cards and find matching pairs."],
+"minesweeper":["Minesweeper","games/minesweeper/index.html","Use number clues to reveal safe squares."],
+"midnight-grid":["Midnight Grid","games/midnight-grid/index.html","Explore an original city-driving game."],
+"crossyroad":["Crossy Road","games/crossyroad/index.html","Dodge traffic and cross as many lanes as you can."],
+"doodlejump":["Doodle Hopper","games/doodlejump/index.html","Bounce between platforms and climb higher."],
+"flappy":["Flappy","games/flappy/index.html","Tap to fly through the gaps."],
+"geometrydash":["Neon Dash","games/geometrydash/index.html","Time your jumps through a neon obstacle course."],
+"helix":["Helix Drop","games/helix/index.html","Guide the bouncing ball through a twisting tower."],
+"pong":["Pong","games/pong/index.html","The classic paddle duel."],
+"reaction":["Reaction Time","games/reaction/index.html","Wait for the signal, then react quickly."],
+"run3":["Tunnel Runner","games/run3/index.html","Run through a space tunnel and avoid falling."],
+"simon":["Simon","games/simon/index.html","Repeat the growing sequence of lights and sounds."],
+"sliding-puzzle":["15 Puzzle","games/sliding-puzzle/index.html","Slide numbered tiles into order."],
+"stack":["Stack","games/stack/index.html","Drop moving blocks and build a tower."],
+"sudoku":["Sudoku","games/sudoku/index.html","Fill every row, column, and 3×3 box."],
+"tictactoe":["Tic-Tac-Toe","games/tictactoe/index.html","Play three-in-a-row against a friend or CPU."],
+"whackamole":["Whack-a-Mole","games/whackamole/index.html","Hit targets as they pop up."],
+"wordle":["Word Puzzle","games/wordle/index.html","Solve the hidden five-letter word."]
+};
+const externalGames={
+"pokerogue":["PokéRogue","https://pokerogue.net/","Creature RPG played in the browser."],
+"tetrio":["TETR.IO","https://tetr.io/","Competitive falling-block puzzle game."],
+"minecraft":["Minecraft Classic","https://classic.minecraft.net/","Build in a classic block-based sandbox."],
+"agar":["Agar.io","https://agar.io/","Multiplayer arena game."],
+"slither":["Slither.io","https://slither.io/","Multiplayer snake arena."],
+"skribbl":["skribbl.io","https://skribbl.io/","Draw and guess with friends."],
+"gartic":["Gartic Phone","https://garticphone.com/","A group drawing and guessing game."],
+"darkroom":["A Dark Room","https://adarkroom.doublespeakgames.com/","A minimalist story and exploration game."],
+"cookie":["Cookie Clicker","https://orteil.dashnet.org/cookieclicker/","An incremental building game."],
+"alchemy":["Little Alchemy 2","https://littlealchemy2.com/","Combine elements to discover new items."],
+"hextris":["Hextris","https://hextris.io/","A fast rotating block puzzle."],
+"sandboxels":["Sandboxels","https://sandboxels.r74n.com/","A material sandbox simulation."],
+"paperclips":["Universal Paperclips","https://www.decisionproblem.com/paperclips/","A strategy and incremental game."],
+"polytrack":["PolyTrack","https://polytrack.kodub.com/","Low-poly time-trial racing."],
+"turbotour":["Turbo Tour","https://sahilkoditkar.github.io/game-turbo-tour/","An open-world driving and racing game."]
+};
+const params=new URLSearchParams(location.search),id=params.get("game"),externalId=params.get("external");
+const entry=localGames[id],external=externalGames[externalId],frame=document.getElementById("game"),missing=document.getElementById("missing");
+const title=entry?entry[0]:external?external[0]:"GAME NOT FOUND";
+document.title="Playing "+title+" — WASH ARCADE";
+document.getElementById("gameTitle").textContent=title;
+document.getElementById("playerName").textContent=title.toUpperCase();
+document.getElementById("crumbTitle").textContent=title.toUpperCase();
+if(entry){frame.src=entry[1];document.getElementById("description").textContent=entry[2];document.getElementById("embedNote").style.display="none"}
+else if(external){frame.src=external[1];document.getElementById("description").textContent=external[2];const a=document.getElementById("original");a.href=external[1];a.style.display="inline"}
+else{frame.remove();missing.style.display="grid";document.getElementById("gameTitle").textContent="GAME NOT FOUND";document.getElementById("playerName").textContent="ERROR"}
+document.getElementById("home").addEventListener("click",()=>location.href="./");
+document.getElementById("full").addEventListener("click",()=>{if(frame&&frame.requestFullscreen)frame.requestFullscreen().catch(()=>{});});
+document.getElementById("restart").addEventListener("click",()=>{if(entry){frame.src="about:blank";requestAnimationFrame(()=>frame.src=entry[1])}else if(external){frame.src="about:blank";requestAnimationFrame(()=>frame.src=external[1])}});
 </script></body></html>
