@@ -1,0 +1,52 @@
+{
+  "entry": "Customcarrom/index.html",
+  "font": {
+    "family": "Outfit",
+    "url": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/outfit.ttf"
+  },
+  "texts": {
+    "how_to_play": "Drag backwards from the striker to aim and set power. Release to shoot. Pocket white coins to score. The bot pockets black coins. Red queen gives +3 to whoever pockets it during their turn.",
+    "score_label": "Score: ",
+    "win_title": "Carrom Champion!",
+    "game_over_title": "Defeated! Try Again"
+  },
+  "gameplay": {
+    "timerSeconds": 0,
+    "playerSpeed": 0,
+    "enemySpawnRate": 0,
+    "coinSize": 50,
+    "strikerSize": 100,
+    "pocketRadius": 38,
+    "pocketInset": 8,
+    "strikerPowerCap": 300,
+    "strikerPowerScale": 70
+  },
+  "images1": {},
+  "images2": {
+    "background": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/background.png",
+    "carrom_board": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/carrom_board.png"
+  },
+  "ui": {
+    "striker": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/striker.png",
+    "coinWhite": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/white_coin.png",
+    "coinBlack": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/black_coin.png",
+    "coinQueen": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/pink_coin.png",
+    "left": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/left.png",
+    "right": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/right.png",
+    "action": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/action.png",
+    "htpbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/htpbox.png",
+    "ovrbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/ovrbox.png",
+    "replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/replay.png",
+    "lvl_replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/lvl_replay.png",
+    "lvlbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/lvlbox.png",
+    "next": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/next.png",
+    "playbtn": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/playbtn.png"
+  },
+  "spritesheets": {},
+  "audio": {
+    "bgm": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/bgm.mp3",
+    "jump": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/Collision.mp3",
+    "hit": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/collect.mp3",
+    "collect": "https://raw.githubusercontent.com/sausi-7/games/main/games/board/carrom/assets/collect.mp3"
+  }
+}

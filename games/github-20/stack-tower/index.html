@@ -88,7 +88,7 @@
       box-shadow: none;
     }
   </style>
-</head>
+<style id="wash-credit-style">#wash-credit{position:fixed;z-index:2147483647;left:5px;bottom:5px;padding:5px 8px;background:#171717;color:#fff;border:1px solid #ffe14a;font:10px/1.3 Arial,sans-serif;opacity:.94}#wash-credit a{color:#ffe14a}</style></head>
 
 <body>
 
@@ -170,11 +170,11 @@
 
 
     /* ================= AUDIO ================= */
-    const bgm = new Audio("assets/bgm.mp3");
+    const bgm = new Audio("https://raw.githubusercontent.com/sausi-7/games/main/games/3d/stack-tower/assets/bgm.mp3");
     bgm.loop = true;
     bgm.volume = 0.35;
 
-    const dropSound = new Audio("assets/drop.mp3");
+    const dropSound = new Audio("https://raw.githubusercontent.com/sausi-7/games/main/games/3d/stack-tower/assets/drop.mp3");
     dropSound.volume = 0.6;
 
     function startBGM() {
@@ -418,6 +418,6 @@
     });
   </script>
 
-</body>
+<div id="wash-credit">Original source: <a href="https://github.com/sausi-7/games" target="_blank" rel="noopener">Saurabh Singh · sausi-7</a> · <a href="https://github.com/sausi-7/games/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></div></body>
 
 </html>
