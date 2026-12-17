@@ -64,6 +64,28 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}
 @media(max-width:1150px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top{gap:6px;padding:0 8px}.nav a{padding:0 8px;font-size:8px}.top-search{min-width:110px;width:19vw}.systems{gap:8px}}
 @media(max-width:600px){.top{height:auto;min-height:46px;flex-wrap:wrap;padding:7px}.brand{min-width:88px}.nav{order:3;flex-basis:100%;height:29px;overflow:auto}.nav a{padding:0 10px}.top-search{flex:1;width:auto}.wrap{padding:0 10px}.hero{padding:17px 0 10px}.hero h1{font-size:26px;letter-spacing:-1px}.hero p{font-size:11px}.systems{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}.system-tile{min-height:47px}.resume{flex-wrap:wrap;gap:7px}.resume-game{flex:1;min-width:170px}.resume-label{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover{height:140px}.card h3{font-size:14px}.launch{font-size:9px}.player-overlay{padding:4px}.player-head{flex-wrap:wrap}.player-title{min-width:100%}.player-foot{font-size:8px}}
+
+/* CONSOLE-ERA COLLECTION */
+.console-section{margin:0 0 34px}
+.console-kicker{font:900 9px 'DM Mono';letter-spacing:1px;color:#6847b7;margin-bottom:5px}
+.console-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.console-heading h2{margin:0;font-size:24px;line-height:1;letter-spacing:-1px;text-transform:uppercase;font-weight:900}
+.console-heading p{margin:0;font:9px 'DM Mono';color:#555}
+.console-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.console-card{display:grid;grid-template-columns:116px minmax(0,1fr);min-height:112px;background:#fff;border:2px solid #171717;box-shadow:4px 4px #171717;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.console-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px var(--purple)}
+.console-art{min-height:112px;display:flex;align-items:center;justify-content:center;border-right:2px solid #171717;color:#171717;font-size:34px;font-weight:900;text-align:center}
+.console-card:nth-child(1) .console-art{background:linear-gradient(145deg,#9ad9d1,#4d8c88)}
+.console-card:nth-child(2) .console-art{background:linear-gradient(145deg,#f5c66c,#d87546)}
+.console-card:nth-child(3) .console-art{background:linear-gradient(145deg,#b8a0ff,#6c57ba)}
+.console-info{padding:11px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.console-info small{font:900 8px 'DM Mono';color:#6847b7;letter-spacing:.7px}
+.console-info strong{font-size:15px;line-height:1.05;margin:5px 0}
+.console-info p{font-size:10px;line-height:1.35;color:#555;margin:0 0 8px}
+.console-play{margin-top:auto;padding:6px 9px;background:#171717;color:white;font:900 8px 'DM Mono';border:1px solid #171717}
+.console-play:hover{background:var(--yellow);color:#171717}
+@media(max-width:900px){.console-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.console-grid{grid-template-columns:1fr}.console-card{grid-template-columns:104px minmax(0,1fr)}.console-heading{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -88,6 +110,14 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}
 <a class="system-tile" href="#games" data-system="arcade"><span>ARCADE CLASSICS<small>QUICK PLAY</small></span><b>8</b></a>
 <a class="system-tile" href="#games" data-system="adventure"><span>RACING & SIM<small>DRIVE & BUILD</small></span><b>5</b></a>
 </section>
+<section class="console-section" aria-label="Console-era inspired browser games">
+<div class="console-kicker">TRIPLE T STUDIOS PRESENTS</div>
+<div class="console-heading"><h2>CONSOLE-ERA CLASSICS</h2><p>BIG-GAME ENERGY · PLAY IN YOUR BROWSER</p></div>
+<div class="console-grid">
+<a class="console-card" href="play.html?external=curblo"><div class="console-art">SK8</div><div class="console-info"><small>SKATEBOARD · BMX · INLINE</small><strong>Curblo</strong><p>Explore a town, land tricks, and skate with other players.</p><span class="console-play">PLAY NOW ↗</span></div></a>
+<a class="console-card" href="play.html?external=twodeeskate"><div class="console-art">2D<br>SKATE</div><div class="console-info"><small>ARCADE SKATING</small><strong>Two Dee Skate</strong><p>A quick side-scrolling skate game with jumps and obstacles.</p><span class="console-play">PLAY NOW ↗</span></div></a>
+<a class="console-card" href="play.html?external=goldenhour"><div class="console-art">GH<br>SKATE</div><div class="console-info"><small>3D SKATEPARK</small><strong>Golden Hour Skatepark</strong><p>Push, carve, ollie, and grind through an original 3D park.</p><span class="console-play">PLAY NOW ↗</span></div></a>
+</div></section>
 <section class="resume" aria-label="Jump back in"><div class="resume-label">JUMP BACK IN</div><div class="resume-game"><div class="resume-thumb" id="resumeThumb">W</div><div><div class="resume-name" id="resumeName">Chess</div><span class="resume-date">READY TO PLAY</span></div><button class="resume-button" id="resumeButton">RESUME</button></div></section>
 <section id="games"><div class="section-head"><h2>START HERE</h2><div class="count" id="count">41 GAMES</div></div>
 <div class="toolbar"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="arcade">ARCADE</button><button class="filter" data-filter="adventure">ADVENTURE</button><button class="filter" data-filter="multiplayer">MULTIPLAYER</button><button class="filter" data-filter="puzzle">PUZZLE</button><button class="filter" data-filter="strategy">STRATEGY</button><button class="filter" data-filter="simulation">SIMULATION</button></div>
