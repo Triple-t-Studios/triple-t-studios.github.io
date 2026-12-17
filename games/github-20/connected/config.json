@@ -1,0 +1,51 @@
+{
+  "entry": "Customconnected/index.html",
+  "mechanics": {
+    "rows": 6,
+    "cols": 6,
+    "targetScore": 30,
+    "timeLimit": 30,
+    "dotScaleRatio": 0.6,
+    "progressSegments": 12
+  },
+  "images1": {
+    "player1": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/dot1.png",
+    "player2": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/dot2.png",
+    "player3": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/dot3.png",
+    "player4": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/dot4.png"
+  },
+  "images2": {
+    "htpbg": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/htpbg.png",
+    "winbg": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/winbg.png",
+    "ovrbg": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/ovrbg.png",
+    "bg": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/bg.png"
+  },
+  "ui": {
+    "bar": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/bar.png",
+    "scoreback": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/scoreback.png",
+    "progress": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/progress.png",
+    "htpbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/htpbox.png",
+    "playbtn": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/playbtn.png",
+    "lvlbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/lvlbox.png",
+    "lvl_replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/lvl_replay.png",
+    "next": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/next.png",
+    "ovrbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/ovrbox.png",
+    "replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/replay.png"
+  },
+  "spritesheets": {
+   
+  },
+  "audio": {
+    "tap1": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/tap1.wav",
+    "tap2": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/tap2.wav",
+    "tap3": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/tap3.wav",
+    "combo": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/combo.wav",
+    "bgm": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/connected/assets/bgm.mp3"
+  },
+  "texts": {
+    "htpTitle": "HOW TO PLAY",
+    "htpBody": "Connect same",
+    "winTitle": "LEVEL COMPLETED",
+    "gameOverTitle": "GAME OVER"
+  }
+}

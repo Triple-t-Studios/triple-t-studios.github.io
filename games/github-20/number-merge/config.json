@@ -1,0 +1,30 @@
+{
+  "entry": "Customnumbermerge/index.html",
+  "settings": {
+    "gameWidth": 1080,
+    "gameHeight": 1920,
+    "gridSize": 3,
+    "tileGap": 24
+  },
+  "images1": {},
+  "images2": {
+    "background": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/background.png",
+    "enemy1": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/obj1.png",
+    "enemy2": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/obj2.png",
+    "enemy3": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/obj3.png",
+    "enemy4": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/obj4.png"
+  },
+  "ui": {
+    "htpbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/htpbox.png",
+    "playbtn": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/playbtn.png",
+    "ovrbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/ovrbox.png",
+    "replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/replay.png",
+    "lvl_replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/lvl_replay.png",
+    "lvlbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/lvlbox.png",
+    "next": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/next.png",
+    "scorebar": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/scorebar.png"
+  },
+  "audio": {
+    "bg_music": "https://raw.githubusercontent.com/sausi-7/games/main/games/puzzle/number-merge/assets/background_music.mp3"
+  }
+}
