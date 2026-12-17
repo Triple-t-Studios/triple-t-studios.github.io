@@ -38,6 +38,20 @@ a{color:inherit;text-decoration:none}.top{height:76px;border-bottom:1px solid #f
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr .8fr}.hero h1{letter-spacing:-4px}}
 @media(max-width:700px){.top{padding:0 16px}.nav{gap:12px}.nav a:nth-child(2){display:none}.wrap{padding:0 16px}.hero{grid-template-columns:1fr;padding:50px 0 40px}.hero-art{height:220px}.hero h1{font-size:60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover{height:135px}.card-body{padding:12px}.card h3{font-size:16px}.card p{font-size:11px}.filter{padding:10px 12px}.section-head h2{font-size:28px}}
 @media(max-width:410px){.grid{grid-template-columns:1fr}.cover{height:170px}.hero h1{font-size:52px}.online{display:none}}
+
+/* Embedded game player */
+.player-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#080b12ed;backdrop-filter:blur(12px);padding:clamp(8px,2vw,24px)}
+.player-overlay.open{display:flex;flex-direction:column}
+.player-shell{width:min(1500px,100%);height:100%;max-height:100%;margin:auto;background:#171e2c;border:1px solid #46516a;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 25px 90px #000b}
+.player-head{min-height:58px;display:flex;align-items:center;gap:12px;padding:10px 15px;border-bottom:1px solid #ffffff1c}
+.player-title{font-weight:700;font-size:16px;flex:1}.player-status{font:10px 'DM Mono';color:#b5c2d8}
+.player-action{border:1px solid #46516a;background:#242d40;color:#f4f6ff;padding:9px 12px;border-radius:7px;font:10px 'DM Mono';cursor:pointer}
+.player-action:hover{border-color:var(--lime);color:var(--lime)}
+.player-frame-wrap{position:relative;flex:1;min-height:0;background:#080b12}
+.player-frame{width:100%;height:100%;border:0;background:#080b12}
+.player-foot{padding:9px 14px;background:#141a27;color:#9ca8bd;font:10px 'DM Mono';display:flex;gap:12px;justify-content:space-between;align-items:center}
+.player-foot strong{color:var(--lime)}
+@media(max-width:600px){.player-head{gap:6px;padding:8px}.player-title{font-size:13px}.player-action{padding:8px}.player-status{display:none}.player-foot{font-size:9px}}
 </style>
 </head>
 <body>
@@ -69,9 +83,27 @@ a{color:inherit;text-decoration:none}.top{height:76px;border-bottom:1px solid #f
 </div></section>
 <footer class="footer" id="about"><span><strong>WASH ARCADE</strong> — MADE BY TRIPLE T STUDIOS</span><span>FULL GAMES FROM THEIR ORIGINAL HOSTS · NO GAME FILES REPACKAGED</span><span><a href="https://github.com/Triple-t-Studios/triple-t-studios.github.io">GITHUB REPOSITORY ↗</a></span></footer>
 </main>
+
+<div class="player-overlay" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Game player">
+ <div class="player-shell">
+  <div class="player-head"><div class="player-title" id="playerTitle">NOW PLAYING</div><span class="player-status">WASH ARCADE PLAYER</span><button class="player-action" id="openOriginal" type="button">OPEN ORIGINAL ↗</button><button class="player-action" id="closePlayer" type="button" aria-label="Close game">✕ CLOSE</button></div>
+  <div class="player-frame-wrap"><iframe class="player-frame" id="gameFrame" title="Embedded browser game" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="player-foot"><span><strong>TIP:</strong> Press ESC or CLOSE to return to the arcade.</span><span>If the game refuses to load, use OPEN ORIGINAL.</span></div>
+ </div>
+</div>
 <script>
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],filters=[...document.querySelectorAll('.filter')],empty=document.getElementById('empty'),count=document.getElementById('count');let category='all';
 function render(){let n=0;cards.forEach(c=>{const match=(c.dataset.name+' '+c.querySelector('h3').textContent).toLowerCase().includes(search.value.toLowerCase());const cat=category==='all'||c.dataset.category===category;const show=match&&cat;c.style.display=show?'':'none';if(show)n++});empty.style.display=n?'none':'block';count.textContent=n+' GAMES'}
+
 search.addEventListener('input',render);filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));render()}));
+const player=document.getElementById('playerOverlay'),frame=document.getElementById('gameFrame'),playerTitle=document.getElementById('playerTitle'),openOriginal=document.getElementById('openOriginal');
+let originalUrl='';
+function launchEmbedded(url,title){originalUrl=url;playerTitle.textContent=title||'NOW PLAYING';frame.src=url;openOriginal.onclick=()=>window.open(originalUrl,'_blank','noopener');player.classList.add('open');document.body.style.overflow='hidden';document.getElementById('closePlayer').focus()}
+function closePlayer(){player.classList.remove('open');frame.src='about:blank';document.body.style.overflow='';originalUrl=''}
+document.querySelectorAll('a.launch').forEach(link=>{const url=link.getAttribute('href');if(/^https?:\/\//i.test(url)){link.removeAttribute('target');link.addEventListener('click',event=>{event.preventDefault();launchEmbedded(url,link.closest('.card').querySelector('h3').textContent)})}});
+document.getElementById('closePlayer').addEventListener('click',closePlayer);
+player.addEventListener('click',event=>{if(event.target===player)closePlayer()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&player.classList.contains('open'))closePlayer()});
+
 </script>
 </body></html>
