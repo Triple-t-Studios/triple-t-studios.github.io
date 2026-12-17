@@ -1,0 +1,60 @@
+{
+    "entry": "Customtwocars/index.html",
+    "mechanics": {
+        "timeLimit": 60,
+        "initialLives": 3,
+        "initialScore": 0,
+        "obstacleSpeed": 900,
+        "obstacleDelay": 1400
+    },
+    "text": {
+        "livesLabel": "Lives",
+        "scoreLabel": "Score",
+        "timeLabel": "Time",
+        "howToPlayTitle": "How To Play",
+        "controlLabel": "Control",
+        "avoidLabel": "Avoid",
+        "collectLabel": "Collect",
+        "levelCompletedTitle": "Level Completed",
+        "gameOverTitle": "Game Over",
+        "gameOverScorePrefix": "Score: "
+    },
+    "images1": {
+        "top_view_fullvehicle": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/car.png",
+        "top_view_fullvehicle2": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/car2.png",
+        "traffic_cone_topview": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/obstacle.png",
+        "top_view_fuel": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/target.png"
+    },
+    "images2": {
+        "htpbg": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/htpbg.png",
+        "winbg": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/winbg.png",
+        "ovrbg": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/ovrbg.png"
+    },
+    "ui": {
+        "track": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/road.png",
+        "htpbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/htpbox.png",
+        "ovrbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/ovrbox.png",
+        "lvlbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/lvlbox.png",
+        "next": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/next.png",
+        "replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/replay.png",
+        "replay_level": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/replay_level.png",
+        "playbtn": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/playbtn.png",
+        "scoreback": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/scoreback.png"
+    },
+    "audio": {
+        "bgm": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/bgm.mp3",
+        "hit": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/hit.mp3",
+        "drift": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/drift.mp3",
+        "collect": "https://raw.githubusercontent.com/sausi-7/games/main/games/racing/two-cars/assets/collect.mp3"
+    },
+    "audioSettings": {
+        "bgmKey": "bgm",
+        "bgmVolume": 0.5,
+        "driftKey": "drift"
+    },
+    "keys": {
+        "roadKey": "track",
+        "car1Key": "top_view_fullvehicle",
+        "car2Key": "top_view_fullvehicle2"
+    }
+}
