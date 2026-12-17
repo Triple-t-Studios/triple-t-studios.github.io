@@ -137,7 +137,7 @@ a{color:inherit;text-decoration:none}.top{height:76px;border-bottom:1px solid #f
  </div>
 </div>
 <script>
-const grid=document.getElementById('grid');if(grid){grid.childNodes.forEach(node=>{if(node.nodeType===3)node.nodeValue=node.nodeValue.replace(/\\\\n/g,'')})}\nconst search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],filters=[...document.querySelectorAll('.filter')],empty=document.getElementById('empty'),count=document.getElementById('count');let category='all';
+const grid=document.getElementById('grid');if(grid){grid.childNodes.forEach(node=>{if(node.nodeType===3)node.nodeValue=node.nodeValue.replace(/\\n/g,'')})}\nconst search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],filters=[...document.querySelectorAll('.filter')],empty=document.getElementById('empty'),count=document.getElementById('count');let category='all';
 function render(){let n=0;cards.forEach(c=>{const match=(c.dataset.name+' '+c.querySelector('h3').textContent).toLowerCase().includes(search.value.toLowerCase());const cat=category==='all'||c.dataset.category===category;const show=match&&cat;c.style.display=show?'':'none';if(show)n++});empty.style.display=n?'none':'block';count.textContent=n+' GAMES'}
 
 search.addEventListener('input',render);filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));render()}));
