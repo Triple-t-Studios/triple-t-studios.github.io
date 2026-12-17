@@ -125,12 +125,38 @@ body{background-color:#f3f0e7;background-image:linear-gradient(#1919190b 1px,tra
 .player-foot{background:#171717;color:#fff}.player-foot strong{color:#d9ff45}
 @media(max-width:700px){.hero{padding:42px 0 32px}.hero h1{letter-spacing:-4px}.hero-art{height:220px}.cover{height:145px}}
 
+
+/* WASH ARCADE RETRO LIBRARY — reference-based layout */
+:root{--paper:#f3f1e9;--ink:#171717;--purple:#a985ff;--yellow:#ffe14a;--red:#f06a61;--blue:#72c8e8;--green:#65d8a0;--pink:#f08fc4}
+html{background:var(--paper)}
+body{color:var(--ink);background-color:var(--paper);background-image:linear-gradient(#1717170b 1px,transparent 1px),linear-gradient(90deg,#1717170b 1px,transparent 1px);background-size:22px 22px;font-family:'Space Grotesk',Arial,sans-serif}
+.top{height:58px;padding:0 max(16px,calc((100vw - 1440px)/2));background:#111;border:0;border-bottom:4px solid var(--purple);box-shadow:none;gap:16px}
+.brand{color:#fff;gap:9px;font-size:17px;white-space:nowrap}.brandmark{width:34px;height:34px;border-radius:3px;background:var(--purple);color:#111;box-shadow:none}.brand small{color:var(--yellow);font-size:8px}
+.nav{height:100%;gap:4px;flex:1;color:#fff}.nav a{height:100%;display:flex;align-items:center;padding:0 13px;background:#292631;border-bottom:4px solid var(--purple);margin-bottom:-4px;font:700 10px 'DM Mono';letter-spacing:.7px}.nav a:nth-child(2){border-color:var(--red)}.nav a:hover{color:var(--yellow)}.online{margin-left:auto;color:var(--yellow);white-space:nowrap}
+.wrap{max-width:1440px;padding:0 22px}.hero{display:block;padding:34px 0 20px}.hero>div:first-child{max-width:900px}.eyebrow{color:#6746c8;font-weight:700}.hero h1{margin:8px 0;font-size:clamp(38px,5vw,64px);line-height:.98;letter-spacing:-3px;color:#171717;font-weight:900}.hero h1 span{color:#171717;text-shadow:none}.hero p{margin:8px 0 0;color:#45413c;font-size:14px;font-weight:600;line-height:1.45}.hero-note,.hero-art{display:none}
+.systems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 25px}
+.system-tile{min-height:68px;padding:10px 12px;border:2px solid #171717;box-shadow:4px 4px 0 #171717;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#171717;text-transform:uppercase;font:900 13px 'Space Grotesk';text-decoration:none}
+.system-tile small{display:block;font:9px 'DM Mono';margin-top:4px;letter-spacing:.7px}.system-tile b{font:900 24px 'DM Mono'}
+.system-tile:nth-child(1){background:var(--purple)}.system-tile:nth-child(2){background:var(--red)}.system-tile:nth-child(3){background:var(--blue)}.system-tile:nth-child(4){background:var(--green)}.system-tile:nth-child(5){background:var(--pink)}
+.section-head{margin:10px 0 14px;align-items:center}.section-head h2{font-size:30px;line-height:1;letter-spacing:-1.4px;text-transform:uppercase;font-weight:900}
+.count{background:var(--yellow);border:2px solid #171717;border-radius:0;box-shadow:3px 3px #171717;color:#171717;padding:8px 11px;font:900 10px 'DM Mono'}
+.toolbar{gap:7px;margin-bottom:16px}.search{min-width:230px;background:#fff;border:2px solid #171717;border-radius:0;box-shadow:3px 3px #171717;color:#171717;padding:11px 13px}.search:focus{border-color:#8057df;box-shadow:3px 3px #8057df}
+.filter{background:#fff;border:2px solid #171717;border-radius:0;box-shadow:2px 2px #171717;color:#171717;padding:0 12px;font:900 9px 'DM Mono'}.filter.active,.filter:hover{background:var(--yellow);border-color:#171717;color:#171717;transform:translate(-1px,-1px);box-shadow:3px 3px #171717}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;padding-bottom:52px}.card{background:#fff;border:2px solid #171717;border-radius:0;box-shadow:3px 3px #171717;transition:transform .13s,box-shadow .13s}.card:hover{transform:translate(-2px,-2px);border-color:#171717;box-shadow:6px 6px var(--purple)}
+.cover{height:158px;border-bottom:2px solid #171717}.cover-tag{top:8px;left:8px;background:var(--yellow);border:1px solid #171717;border-radius:0;color:#171717;padding:4px 6px;font:900 8px 'DM Mono'}
+.card-body{padding:11px}.card-top{align-items:flex-start;flex-direction:column;gap:5px}.card h3{font-size:16px;line-height:1.05;font-weight:900}.kind{color:#6746c8;font:900 8px 'DM Mono'}.card p{min-height:48px;margin:8px 0 11px;color:#55514a;font-size:11px;line-height:1.4}.launch{background:#171717;color:#fff;border:2px solid #171717;border-radius:0;padding:9px 10px;font:900 9px 'DM Mono'}.launch:hover{background:var(--yellow);color:#171717}
+.footer{border-top:2px solid #171717;color:#55514a}.footer strong{color:#171717}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.systems{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.top{height:auto;min-height:58px;padding:8px 12px;flex-wrap:wrap}.nav{order:3;flex-basis:100%;height:32px;overflow:auto}.nav a{padding:0 10px;font-size:8px}.online{display:none}.wrap{padding:0 13px}.hero{padding:27px 0 17px}.systems{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.system-tile{min-height:58px;padding:8px;font-size:11px}.system-tile b{font-size:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:132px}.card-body{padding:9px}.card h3{font-size:15px}.card p{font-size:10px;min-height:55px}.filter{padding:9px 10px}.section-head h2{font-size:25px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.cover{height:170px}}
+
 </style>
 </head>
 <body>
 <header class="top"><a class="brand" href="./"><span class="brandmark">W</span><span>WASH ARCADE<small>TRIPLE T STUDIOS</small></span></a><nav class="nav"><a href="#games">FULL GAMES</a><a href="#about">ABOUT</a><span class="online">● ARCADE ONLINE</span></nav></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">✳ THE ARCADE JUST GOT BIGGER</div><h1>REAL GAMES.<br><span>REAL FUN.</span></h1><p>Pick a classic, challenge the computer, or jump into a full browser game from its original creator. WASH ARCADE brings the collection together in one place.</p><div class="hero-note"><b>41 PICKS</b> · FULL GAME EXPERIENCES · NO DOWNLOADS</div></div><div class="hero-art"><span class="hero-stamp">TRIPLE T STUDIOS / 001</span><div class="hero-orb">W</div><div class="hero-bottom"><span>PRESS START</span><span>PLAYER 1 READY</span></div></div></section>
+<section class="systems" aria-label="Browse game categories"><a class="system-tile" href="#games"><span>PC GAMES<small>CLASSIC & MODERN</small></span><b>⌘</b></a><a class="system-tile" href="#games"><span>ARCADE<small>QUICK PLAY</small></span><b>▣</b></a><a class="system-tile" href="#games"><span>PUZZLES<small>THINK & SOLVE</small></span><b>▦</b></a><a class="system-tile" href="#games"><span>MULTIPLAYER<small>PLAY TOGETHER</small></span><b>♟</b></a><a class="system-tile" href="#games"><span>RACING<small>DRIVE & COMPETE</small></span><b>↗</b></a></section>
 <section id="games"><div class="section-head"><div><div class="eyebrow">THE FULL GAME LIBRARY</div><h2>Choose your next game.</h2></div><div class="count" id="count">41 GAMES</div></div>
 <div class="toolbar"><input class="search" id="search" type="search" placeholder="Search the game library..." aria-label="Search games"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="arcade">ARCADE</button><button class="filter" data-filter="adventure">ADVENTURE</button><button class="filter" data-filter="multiplayer">MULTIPLAYER</button><button class="filter" data-filter="puzzle">PUZZLE</button><button class="filter" data-filter="strategy">STRATEGY</button><button class="filter" data-filter="simulation">SIMULATION</button></div>
 <div class="grid" id="grid">
