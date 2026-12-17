@@ -64,7 +64,6 @@ const localGames={
 const externalGames={
 "curblo":["Curblo","https://curblo.itch.io/curblo","A browser-based skating sandbox with skateboards, inline skates, BMX, tricks, and an open town."],
 "twodeeskate":["Two Dee Skate","https://wedward88.github.io/TwoDeeSkate/","A side-scrolling skateboarding game. Press D to move and Space to jump."],
-"goldenhour":["Golden Hour Skatepark","https://starknightt.github.io/skate-park/","An original third-person 3D skateboarding game with a beachside park and trick combos."],
 "pokerogue":["PokéRogue","https://pokerogue.net/","Creature RPG played in the browser."],
 "tetrio":["TETR.IO","https://tetr.io/","Competitive falling-block puzzle game."],
 "minecraft":["Minecraft Classic","https://classic.minecraft.net/","Build in a classic block-based sandbox."],
@@ -80,13 +79,6 @@ const externalGames={
 "paperclips":["Universal Paperclips","https://www.decisionproblem.com/paperclips/","A strategy and incremental game."],
 "polytrack":["PolyTrack","https://polytrack.kodub.com/","Low-poly time-trial racing."],
 "turbotour":["Turbo Tour","https://sahilkoditkar.github.io/game-turbo-tour/","An open-world driving and racing game."],
-"drivemad":["Hill Climb Challenge","games/local-arcade.html?mode=drivemad","Balance your little car over rolling hills and keep moving."],
-"monkeymart":["Market Manager","games/local-arcade.html?mode=monkeymart","Collect produce and deliver it to the matching shelf."],
-"subwaysurfers":["Metro Dash","games/local-arcade.html?mode=subwaysurfers","Switch lanes, dodge barriers, and collect stars."],
-"stickmanhook":["Swing Challenge","games/local-arcade.html?mode=stickmanhook","Time your swings and keep your character moving."],
-"redball4":["Rolling Quest","games/local-arcade.html?mode=redball4","Roll and jump across a colorful platform course."],
-"blockyblast":["Block Garden","games/local-arcade.html?mode=blockyblast","Place tiles, fill lines, and clear the board."],
-"driftboss":["Neon Drift Track","games/local-arcade.html?mode=driftboss","Switch direction at each bend and stay on the road."]
 };
 const params=new URLSearchParams(location.search),id=params.get("game"),externalId=params.get("external");
 const entry=localGames[id],external=externalGames[externalId],frame=document.getElementById("game"),missing=document.getElementById("missing");
