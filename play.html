@@ -26,7 +26,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font-family:Arial,sans-serif;bac
 <main class="page"><div class="crumb"><a href="./">Home</a> / PC GAMES / <span id="crumbTitle">NOW PLAYING</span></div>
 <div class="layout"><section class="player-card"><div class="player-label"><span id="playerName">WASH ARCADE</span><span>● PLAYING</span></div>
 <div class="stage"><iframe id="game" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe><div id="missing"><div><h2>GAME NOT FOUND</h2><p><a href="./">Return to WASH ARCADE</a></p></div></div></div>
-<div class="player-controls"><div class="meter"></div><button class="control-btn" id="home">▣ ARCADE</button><button class="control-btn yellow" id="full">⛶ FULLSCREEN</button><button class="control-btn red" id="restart">↻ RESTART</button></div></section>
+<div class="player-controls"><div class="meter"></div><button class="control-btn" id="home">▣ ARCADE</button><button class="control-btn yellow" id="launchExternal" type="button">↗ OPEN GAME</button><button class="control-btn yellow" id="full">⛶ FULLSCREEN</button><button class="control-btn red" id="restart">↻ RESTART</button></div></section>
 <aside class="info-card"><div class="info-top"><span>▣ PC GAME · WASH ARCADE</span><span>TRIPLE T</span></div><div class="info-title" id="gameTitle">BROWSER GAME</div>
 <section class="info-section"><h2>CONTROLS</h2><strong>Movement & Gameplay</strong><p id="controls">Use the controls shown inside the game. Keyboard, mouse, or touch controls vary by game.</p></section>
 <section class="info-section"><h2>ABOUT THIS GAME</h2><p id="description">A browser game from the WASH ARCADE collection.</p><p class="note" id="embedNote">Some external game websites block embedding. If that happens, the game may need to be opened on its original site.</p><p><a id="original" href="#" target="_blank" rel="noopener" style="display:none;font-weight:900;color:#6746c8;font-size:11px">OPEN ORIGINAL SITE ↗</a></p></section>
@@ -62,7 +62,7 @@ const localGames={
 "wordle":["Word Puzzle","games/wordle/index.html","Solve the hidden five-letter word."]
 };
 const externalGames={
-"curblo":["Curblo","https://curblo.rocks/","A browser-based skating sandbox with skateboards, inline skates, BMX, tricks, and an open town."],
+"curblo":["Curblo","https://curblo.itch.io/curblo","A browser-based skating sandbox with skateboards, inline skates, BMX, tricks, and an open town."],
 "twodeeskate":["Two Dee Skate","https://wedward88.github.io/TwoDeeSkate/","A side-scrolling skateboarding game. Press D to move and Space to jump."],
 "goldenhour":["Golden Hour Skatepark","https://starknightt.github.io/skate-park/","An original third-person 3D skateboarding game with a beachside park and trick combos."],
 "pokerogue":["PokéRogue","https://pokerogue.net/","Creature RPG played in the browser."],
@@ -92,6 +92,7 @@ if(entry){frame.src=entry[1];document.getElementById("description").textContent=
 else if(external){frame.src=external[1];document.getElementById("description").textContent=external[2];const a=document.getElementById("original");a.href=external[1];a.style.display="inline"}
 else{frame.remove();missing.style.display="grid";document.getElementById("gameTitle").textContent="GAME NOT FOUND";document.getElementById("playerName").textContent="ERROR"}
 document.getElementById("home").addEventListener("click",()=>location.href="./");
+document.getElementById("launchExternal").addEventListener("click",()=>{if(external)window.open(external[1],"_blank","noopener");else if(entry)window.open(entry[1],"_blank","noopener")});
 document.getElementById("full").addEventListener("click",()=>{if(frame&&frame.requestFullscreen)frame.requestFullscreen().catch(()=>{});});
 document.getElementById("restart").addEventListener("click",()=>{if(entry){frame.src="about:blank";requestAnimationFrame(()=>frame.src=entry[1])}else if(external){frame.src="about:blank";requestAnimationFrame(()=>frame.src=external[1])}});
 </script></body></html>
