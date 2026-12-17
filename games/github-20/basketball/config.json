@@ -1,0 +1,31 @@
+{
+  "entry": "Custombasketball/index.html",
+  "images1": {
+    "ball": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/ball.png"
+  },
+  "images2": {
+    "background": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/background.png"
+  },
+  "texts": {
+    "how_to_play": "Drag from the ball to aim; longer drag = more power, then release to shoot an arc toward the hoop. Sink shots through the net to score (ball respawns on the left platform); you have limited attempts, so wait for the ball to stop before aiming again. First to 5 points wins."
+  },
+  "ui": {
+    "htpbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/htpbox.png",
+    "ovrbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/ovrbox.png",
+    "replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/replay.png",
+    "lvl_replay": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/lvl_replay.png",
+    "lvlbox": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/lvlbox.png",
+    "next": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/next.png",
+    "playbtn": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/playbtn.png"
+  },
+  "audio": {
+    "bgm": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/bgm.mp3",
+    "score": "https://raw.githubusercontent.com/sausi-7/games/main/games/sports/basketball/assets/score.mp3"
+  },
+  "spritesheets": {},
+  "gameplay": {
+    "initialShots": 7,
+    "maxPower": 2000,
+    "powerScale": 8.0
+  }
+}
