@@ -3,6 +3,7 @@ services:
     name: wash-arcade-vice-city
     runtime: docker
     plan: free
+    region: virginia
     dockerfilePath: ./revcdos-host/Dockerfile
     dockerContext: .
     healthCheckPath: /
