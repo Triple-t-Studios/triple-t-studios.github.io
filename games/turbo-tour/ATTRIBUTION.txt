@@ -1,0 +1,17 @@
+TURBO TOUR — THIRD-PARTY GAME ATTRIBUTION
+
+Original game: Turbo Tour
+Creator: Sahil Koditkar
+Original source: https://github.com/sahilkoditkar/game-turbo-tour
+Original live game: https://sahilkoditkar.github.io/game-turbo-tour/
+
+The upstream README states that Turbo Tour game code is licensed under the MIT License.
+The game code is reproduced here with attribution and the MIT permission notice.
+The upstream repository does not provide a separate root LICENSE file; see its README
+for the license statement.
+
+THREE.JS
+Turbo Tour includes the Three.js library in vendor/three.module.js.
+Three.js authors and their MIT license are preserved in vendor/THREE_LICENSE.
+
+WASH ARCADE hosts these source files directly. No iframe or external game player is used.

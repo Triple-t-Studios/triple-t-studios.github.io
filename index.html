@@ -46,24 +46,16 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}
 .card{min-width:0;background:#fff;border:2px solid #171717;border-radius:0;box-shadow:3px 3px 0 #171717;overflow:hidden;transition:transform .12s,box-shadow .12s}
 .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--purple)}
 .cover{height:clamp(95px,12vw,155px);border-bottom:2px solid #171717;position:relative;overflow:hidden}
-.cover-tag{top:6px;left:6px;padding:3px 5px;background:var(--yellow);color:#171717;border:1px solid #171717;border-radius:0;font:900 7px 'DM Mono'}
+.cover-tag{position:absolute;top:6px;left:6px;padding:3px 5px;background:var(--yellow);color:#171717;border:1px solid #171717;border-radius:0;font:900 7px 'DM Mono'}
 .card-body{padding:8px}.card-top{display:block}.card h3{margin:0;font-size:12px;line-height:1.1;font-weight:900;letter-spacing:-.2px}.kind{display:none}.card p{display:none}
 .launch{display:flex;align-items:center;justify-content:space-between;margin-top:7px;padding:6px 7px;background:#171717;color:#fff;border:1px solid #171717;border-radius:0;font:900 8px 'DM Mono';letter-spacing:.2px}
 .launch:hover{background:var(--yellow);color:#171717}
 .empty{display:none;grid-column:1/-1;padding:35px;text-align:center;border:2px dashed #171717;background:#fff}
 .footer{border-top:2px solid #171717;padding:18px 0 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:9px 'DM Mono';color:#555}
 .footer strong{color:#171717}
-.player-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#111e;padding:14px}
-.player-overlay.open{display:flex}
-.player-shell{width:min(1400px,100%);height:100%;margin:auto;background:var(--paper);border:3px solid #171717;box-shadow:8px 8px 0 var(--purple);display:flex;flex-direction:column}
-.player-head{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:2px solid #171717;background:#fff}
-.player-title{font-weight:900;flex:1}.player-status{font:9px 'DM Mono'}
-.player-action{padding:7px 9px;border:2px solid #171717;background:var(--yellow);font:900 9px 'DM Mono';cursor:pointer}
-.player-frame-wrap{flex:1;min-height:0;background:#111}.player-frame{width:100%;height:100%;border:0}
-.player-foot{padding:7px 10px;background:#171717;color:#fff;font:9px 'DM Mono';display:flex;justify-content:space-between}
 @media(max-width:1150px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top{gap:6px;padding:0 8px}.nav a{padding:0 8px;font-size:8px}.top-search{min-width:110px;width:19vw}.systems{gap:8px}}
-@media(max-width:600px){.top{height:auto;min-height:46px;flex-wrap:wrap;padding:7px}.brand{min-width:88px}.nav{order:3;flex-basis:100%;height:29px;overflow:auto}.nav a{padding:0 10px}.top-search{flex:1;width:auto}.wrap{padding:0 10px}.hero{padding:17px 0 10px}.hero h1{font-size:26px;letter-spacing:-1px}.hero p{font-size:11px}.systems{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}.system-tile{min-height:47px}.resume{flex-wrap:wrap;gap:7px}.resume-game{flex:1;min-width:170px}.resume-label{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover{height:140px}.card h3{font-size:14px}.launch{font-size:9px}.player-overlay{padding:4px}.player-head{flex-wrap:wrap}.player-title{min-width:100%}.player-foot{font-size:8px}}
+@media(max-width:600px){.top{height:auto;min-height:46px;flex-wrap:wrap;padding:7px}.brand{min-width:88px}.nav{order:3;flex-basis:100%;height:29px;overflow:auto}.nav a{padding:0 10px}.top-search{flex:1;width:auto}.wrap{padding:0 10px}.hero{padding:17px 0 10px}.hero h1{font-size:26px;letter-spacing:-1px}.hero p{font-size:11px}.systems{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}.system-tile{min-height:47px}.resume{flex-wrap:wrap;gap:7px}.resume-game{flex:1;min-width:170px}.resume-label{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover{height:140px}.card h3{font-size:14px}.launch{font-size:9px}}
 
 /* CONSOLE-ERA COLLECTION */
 .console-section{margin:0 0 34px}
@@ -100,64 +92,96 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}
 <nav class="nav" aria-label="Game categories">
 <a class="active" href="#games" data-nav="all">▣ PC</a>
 <a href="#games" data-nav="puzzle">♟ PUZZLE</a>
-<a href="#games" data-nav="simulation">▦ SIM</a>
+<a href="#games" data-nav="sports">⚽ SPORTS</a>
 <a href="#games" data-nav="arcade">▣ ARCADE</a>
-<a href="#games" data-nav="adventure">ϟ ADVENTURE</a>
+<a href="#games" data-nav="racing">🏁 RACING</a>
 </nav>
 <input class="top-search" id="search" type="search" placeholder="⌕  Search games" aria-label="Search games">
 <button class="surprise" id="surprise">▣ SURPRISE ME</button>
 </header>
 <main class="wrap">
-<section class="hero"><h1>PLAY CLASSIC GAMES IN YOUR BROWSER</h1><p>A browser arcade with 20 additional open-source games, original code, and creator credits. No install.</p></section>
-<section class="console-section" aria-label="Console-era inspired browser games">
+<section class="hero"><h1>PLAY CLASSIC GAMES IN YOUR BROWSER</h1><p>Real games, hosted right here. Multiple genres, original creators credited, no iframes.</p></section>
+<section class="console-section" aria-label="Featured open-source games">
 <div class="console-kicker">TRIPLE T STUDIOS PRESENTS</div>
-<div class="console-heading"><h2>CONSOLE-ERA CLASSICS</h2><p>BIG-GAME ENERGY · PLAY IN YOUR BROWSER</p></div>
+<div class="console-heading"><h2>FEATURED OPEN-SOURCE GAMES</h2><p>FULL GAME CODE · NO IFRAMES</p></div>
 <div class="console-grid">
-<a class="console-card" href="games/pixel-hop-twins/index.html"><div class="console-art">PIXEL<br>HOP</div><div class="console-info"><small>OPEN SOURCE · MIT + CC0</small><strong>Pixel Hop Twins</strong><p>A full 8-bit platform adventure with original levels, gems, and power-ups.</p><span class="console-play">PLAY GAME ↗</span><small>BY STM1978 · <u>VIEW SOURCE & LICENSE</u></small></div></a>
-<a class="console-card" href="games/blips-grove/index.html"><div class="console-art">BLIP'S<br>GROVE</div><div class="console-info"><small>OPEN SOURCE · MIT</small><strong>Blip's Grove</strong><p>A complete pixel-art platformer with four biomes, co-op, level editor, and endless mode.</p><span class="console-play">PLAY GAME ↗</span><small>BY MOLNÁR MÁTÉ · <u>VIEW SOURCE & LICENSE</u></small></div></a>
+<a class="console-card" href="games/turbo-tour/index.html"><div class="console-art">TURBO<br>TOUR</div><div class="console-info"><small>3D OPEN-WORLD RACING · MIT</small><strong>Turbo Tour</strong><p>Explore a huge island, race circuits, drift, and customize cars.</p><span class="console-play">PLAY GAME ↗</span><small>BY SAHIL KODITKAR · VIEW SOURCE & LICENSE</small></div></a>
+<a class="console-card" href="games/tower-platformer/index.html"><div class="console-art">TOWER<br>CLIMB</div><div class="console-info"><small>PLATFORMER · MIT</small><strong>Tower Platformer</strong><p>Climb a rotating tower, collect coins, and avoid obstacles.</p><span class="console-play">PLAY GAME ↗</span><small>BY JAKE GORDON · VIEW SOURCE & LICENSE</small></div></a>
+<a class="console-card" href="games/soccer/index.html"><div class="console-art">SOCCER</div><div class="console-info"><small>SPORTS · MIT</small><strong>Soccer</strong><p>A browser soccer game built with HTML5 and JavaScript.</p><span class="console-play">PLAY GAME ↗</span><small>BY SPACE OF MIAH · VIEW SOURCE & LICENSE</small></div></a>
 </div></section>
 
 <section class="systems" aria-label="Browse game categories">
-<a class="system-tile" href="#games" data-system="all"><span>PC GAMES<small>ALL GAMES</small></span><b>63</b></a>
-<a class="system-tile" href="#games" data-system="puzzle"><span>PUZZLE GAMES<small>THINK & SOLVE</small></span><b>12</b></a>
-<a class="system-tile" href="#games" data-system="simulation"><span>MULTIPLAYER<small>PLAY TOGETHER</small></span><b>5</b></a>
-<a class="system-tile" href="#games" data-system="arcade"><span>ARCADE CLASSICS<small>QUICK PLAY</small></span><b>8</b></a>
-<a class="system-tile" href="#games" data-system="adventure"><span>RACING & SIM<small>DRIVE & BUILD</small></span><b>5</b></a>
+<a class="system-tile" href="#games" data-system="all"><span>PC GAMES<small>ALL GAMES</small></span><b>5</b></a>
+<a class="system-tile" href="#games" data-system="puzzle"><span>PUZZLE GAMES<small>THINK & SOLVE</small></span><b>2</b></a>
+<a class="system-tile" href="#games" data-system="sports"><span>SPORTS GAMES<small>PLAY BALL</small></span><b>1</b></a>
+<a class="system-tile" href="#games" data-system="arcade"><span>ARCADE GAMES<small>QUICK PLAY</small></span><b>1</b></a>
+<a class="system-tile" href="#games" data-system="racing"><span>RACING GAMES<small>DRIVE & EXPLORE</small></span><b>1</b></a>
 </section>
 
 <section class="resume" aria-label="Jump back in"><div class="resume-label">JUMP BACK IN</div><div class="resume-game"><div class="resume-thumb" id="resumeThumb">W</div><div><div class="resume-name" id="resumeName">Chess</div><span class="resume-date">READY TO PLAY</span></div><button class="resume-button" id="resumeButton">RESUME</button></div></section>
 <section id="games"><div class="section-head"><h2>START HERE</h2><div class="count" id="count">0 GAMES</div></div>
 <div class="toolbar"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="arcade">ARCADE</button><button class="filter" data-filter="adventure">ADVENTURE</button><button class="filter" data-filter="multiplayer">MULTIPLAYER</button><button class="filter" data-filter="puzzle">PUZZLE</button><button class="filter" data-filter="strategy">STRATEGY</button><button class="filter" data-filter="simulation">SIMULATION</button></div>
 <div class="grid" id="grid">
-<div class="new-games-banner"><b>+20 OPEN-SOURCE GAMES</b><span>REAL GAME CODE · ORIGINAL CREDITS</span></div>
-<div class="empty" id="empty" style="display:block">THE ARCADE IS BEING REBUILT. NEW PLAYABLE GAMES COMING SOON.</div>
+<div class="new-games-banner"><b>5 OPEN-SOURCE GAMES LIVE</b><span>REAL GAME CODE · ORIGINAL CREDITS · DIRECT HOSTING</span></div>
+<article class="card" data-name="Turbo Tour" data-category="racing"><div class="cover open-source-cover" style="background:linear-gradient(135deg,#f97316,#7c2d12)"><span class="cover-tag">3D RACING</span><div class="open-source-art">TURBO<br>TOUR</div></div><div class="card-body"><div class="card-top"><h3>Turbo Tour</h3></div><p>Open-world island driving and racing.</p><span class="source-credit">BY SAHIL KODITKAR · MIT</span><a class="launch" href="games/turbo-tour/index.html">PLAY GAME ↗</a></div></article>
+<article class="card" data-name="2048" data-category="puzzle"><div class="cover open-source-cover" style="background:linear-gradient(135deg,#f4e4d3,#bbada0)"><span class="cover-tag">PUZZLE</span><div class="open-source-art" style="color:#776e65;text-shadow:none">2048</div></div><div class="card-body"><div class="card-top"><h3>2048</h3></div><p>Combine number tiles to reach 2048.</p><span class="source-credit">BY GABRIELE CIRULLI · MIT</span><a class="launch" href="games/2048/index.html">PLAY GAME ↗</a></div></article>
+<article class="card" data-name="Tetris" data-category="puzzle"><div class="cover open-source-cover" style="background:linear-gradient(135deg,#4f46e5,#111827)"><span class="cover-tag">PUZZLE</span><div class="open-source-art">TETRIS</div></div><div class="card-body"><div class="card-top"><h3>Tetris</h3></div><p>Fit falling blocks and clear rows.</p><span class="source-credit">BY JAKE GORDON · MIT</span><a class="launch" href="games/tetris/index.html">PLAY GAME ↗</a></div></article>
+<article class="card" data-name="Soccer" data-category="sports"><div class="cover open-source-cover" style="background:linear-gradient(135deg,#22c55e,#14532d)"><span class="cover-tag">SPORTS</span><div class="open-source-art">SOCCER</div></div><div class="card-body"><div class="card-top"><h3>Soccer</h3></div><p>Play a simple browser soccer game.</p><span class="source-credit">BY SPACE OF MIAH · MIT</span><a class="launch" href="games/soccer/index.html">PLAY GAME ↗</a></div></article>
+<article class="card" data-name="Tower Platformer" data-category="arcade"><div class="cover open-source-cover" style="background:linear-gradient(135deg,#a855f7,#312e81)"><span class="cover-tag">PLATFORMER</span><div class="open-source-art">TOWER<br>CLIMB</div></div><div class="card-body"><div class="card-top"><h3>Tower Platformer</h3></div><p>Climb the tower and collect coins.</p><span class="source-credit">BY JAKE GORDON · MIT</span><a class="launch" href="games/tower-platformer/index.html">PLAY GAME ↗</a></div></article>
+<div class="empty" id="empty">NO GAMES MATCH YOUR SEARCH.</div>
 </div></section>
-<footer class="footer" id="about"><span><strong>WASH ARCADE</strong> — MADE BY TRIPLE T STUDIOS</span><span>GAME LIBRARY RESET · NEW GAMES COMING SOON</span><span><a href="https://github.com/Triple-t-Studios/triple-t-studios.github.io">GITHUB ↗</a></span></footer>
+<footer class="footer" id="about"><span><strong>WASH ARCADE</strong> — MADE BY TRIPLE T STUDIOS</span><span>5 PLAYABLE GAMES · DIRECTLY HOSTED · NO IFRAMES</span><span><a href="https://github.com/Triple-t-Studios/triple-t-studios.github.io">GITHUB ↗</a></span></footer>
 </main>
-<div class="player-overlay" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Game player">
-<div class="player-shell"><div class="player-head"><div class="player-title" id="playerTitle">NOW PLAYING</div><span class="player-status">WASH ARCADE PLAYER</span><button class="player-action" id="openOriginal" type="button">OPEN ORIGINAL ↗</button><button class="player-action" id="closePlayer" type="button">✕ CLOSE</button></div>
-<div class="player-frame-wrap"><iframe class="player-frame" id="gameFrame" title="Embedded game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe></div>
-<div class="player-foot"><span>ESC OR CLOSE TO RETURN TO THE ARCADE</span><span>External sites may restrict embedding.</span></div></div></div>
+
 <script>
-const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty'),player=document.getElementById('playerOverlay'),frame=document.getElementById('gameFrame'),playerTitle=document.getElementById('playerTitle'),openOriginal=document.getElementById('openOriginal');
-let category='all',lastGame={url:'play.html?game=chess',title:'Chess'};
-const externalRoutes={
-'PokéRogue':['pokerogue','https://pokerogue.net/'],'TETR.IO':['tetrio','https://tetr.io/'],'Minecraft Classic':['minecraft','https://classic.minecraft.net/'],'Agar.io':['agar','https://agar.io/'],'Slither.io':['slither','https://slither.io/'],'skribbl.io':['skribbl','https://skribbl.io/'],'Gartic Phone':['gartic','https://garticphone.com/'],'A Dark Room':['darkroom','https://adarkroom.doublespeakgames.com/'],'Cookie Clicker':['cookie','https://orteil.dashnet.org/cookieclicker/'],'Little Alchemy 2':['alchemy','https://littlealchemy2.com/'],'Hextris':['hextris','https://hextris.io/'],'Sandboxels':['sandboxels','https://sandboxels.r74n.com/'],'Universal Paperclips':['paperclips','https://www.decisionproblem.com/paperclips/'],'PolyTrack':['polytrack','https://polytrack.kodub.com/'],'Turbo Tour':['turbotour','https://sahilkoditkar.github.io/game-turbo-tour/']
-};
-function render(){let n=0;cards.forEach(c=>{const text=(c.dataset.name+' '+c.querySelector('h3').textContent).toLowerCase();const match=text.includes(search.value.toLowerCase());const cat=category==='all'||c.dataset.category===category;const show=match&&cat;c.style.display=show?'':'none';if(show)n++});empty.style.display=n?'none':'block';count.textContent=n+' GAMES'}
-function openPlayer(url,title){lastGame={url,title};sessionStorage.setItem('washLastGame',JSON.stringify(lastGame));playerTitle.textContent=title.toUpperCase();frame.src=url;openOriginal.onclick=()=>window.open(url,'_blank','noopener');player.classList.add('open');document.body.style.overflow='hidden'}
-function closePlayer(){player.classList.remove('open');frame.src='about:blank';document.body.style.overflow=''}
-function routeFor(link){const title=link.closest('.card').querySelector('h3').textContent.trim();const url=link.getAttribute('href');const ext=externalRoutes[title];if(ext)return{url:'play.html?external='+ext[0],title,original:ext[1]};return{url,title,original:null}}
-cards.forEach(card=>{const link=card.querySelector('a.launch');if(!link)return;link.removeAttribute('target');link.addEventListener('click',e=>{const r=routeFor(link);if(r.original){e.preventDefault();lastGame={url:r.url,title:r.title};sessionStorage.setItem('washLastGame',JSON.stringify(lastGame));location.href=r.url}else{lastGame={url:r.url,title:r.title};sessionStorage.setItem('washLastGame',JSON.stringify(lastGame))}})});
+const cards=[...document.querySelectorAll('.card')];
+const search=document.getElementById('search');
+const count=document.getElementById('count');
+const empty=document.getElementById('empty');
+const resume=document.querySelector('.resume');
+let category='all';
+let lastGame={url:'games/turbo-tour/index.html',title:'Turbo Tour'};
+function render(){
+ let n=0;
+ cards.forEach(card=>{
+  const text=(card.dataset.name+' '+card.querySelector('h3').textContent).toLowerCase();
+  const matches=text.includes(search.value.toLowerCase());
+  const categoryMatches=category==='all'||card.dataset.category===category;
+  const show=matches&&categoryMatches;
+  card.style.display=show?'':'none';
+  if(show)n++;
+ });
+ empty.style.display=n?'none':'block';
+ count.textContent=n+' GAMES';
+}
+cards.forEach(card=>{
+ const link=card.querySelector('a.launch');
+ link.addEventListener('click',()=>{
+  lastGame={url:link.getAttribute('href'),title:card.querySelector('h3').textContent.trim()};
+  sessionStorage.setItem('washLastGame',JSON.stringify(lastGame));
+ });
+});
 search.addEventListener('input',render);
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()}));
-document.querySelectorAll('[data-nav],[data-system]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.nav||b.dataset.system;document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));render()}));
-document.getElementById('surprise').addEventListener('click',()=>{const visible=cards.filter(c=>c.style.display!=='none');if(!visible.length)return;visible[Math.floor(Math.random()*visible.length)].querySelector('a.launch').click()});
-document.getElementById('closePlayer').addEventListener('click',closePlayer);
-player.addEventListener('click',e=>{if(e.target===player)closePlayer()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&player.classList.contains('open'))closePlayer()});
-try{const saved=JSON.parse(sessionStorage.getItem('washLastGame')||'null');if(saved&&saved.url){lastGame=saved;document.getElementById('resumeName').textContent=saved.title;document.getElementById('resumeThumb').textContent=saved.title.slice(0,1).toUpperCase()}}catch(e){}
+document.querySelectorAll('[data-nav],[data-system]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  category=button.dataset.nav||button.dataset.system;
+  document.querySelectorAll('[data-nav]').forEach(nav=>nav.classList.toggle('active',nav===button));
+  render();
+ });
+});
+document.getElementById('surprise').addEventListener('click',()=>{
+ const visible=cards.filter(card=>card.style.display!=='none');
+ if(!visible.length)return;
+ visible[Math.floor(Math.random()*visible.length)].querySelector('a.launch').click();
+});
+try{
+ const saved=JSON.parse(sessionStorage.getItem('washLastGame')||'null');
+ if(saved&&saved.url)lastGame=saved;
+}catch(e){}
+document.getElementById('resumeName').textContent=lastGame.title;
+document.getElementById('resumeThumb').textContent=lastGame.title.slice(0,1).toUpperCase();
 document.getElementById('resumeButton').addEventListener('click',()=>location.href=lastGame.url);
+if(!sessionStorage.getItem('washLastGame'))resume.style.display='none';
 render();
 </script>
 </body></html>
