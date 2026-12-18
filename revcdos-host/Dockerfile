@@ -16,4 +16,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Render supplies PORT; server.py listens on 0.0.0.0.
 EXPOSE 10000
-CMD ["sh", "-c", "python server.py --port \"\${PORT:-10000}\" --packed \"\${PACKED_URL:-https://folder.morgen.qzz.io/revcdos.bin}\""]
+CMD ["sh", "-c", "python server.py --port \"${PORT:-10000}\" --packed \"${PACKED_URL:-https://folder.morgen.qzz.io/revcdos.bin}\""]
