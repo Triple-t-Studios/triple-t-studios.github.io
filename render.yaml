@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: wash-arcade-vice-city
+    runtime: docker
+    plan: free
+    dockerfilePath: ./revcdos-host/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: PACKED_URL
+        value: https://folder.morgen.qzz.io/revcdos.bin
